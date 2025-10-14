@@ -61,7 +61,7 @@ public class Game
             Round round = new Round(scan);
             round.play();
             round.getWin();
-            numGuesses += round.getNumGuesses();
+            numGuesses = round.getNumGuesses();
             if (round.getWin() == true) {
                 numRoundsWon++;
             }
