@@ -8,13 +8,49 @@ import java.util.Scanner;
 public class Game
 {
     private Scanner scan;
+    int numGuesses;
+    int numRoundsWon;
+    boolean quitGame;
     
     public Game() {
         scan = new Scanner(System.in);
+        numGuesses = 0;
+        numRoundsWon = 0;
+        quitGame = false;
     }
     
     public Game(Scanner s) {
         scan = s;
+        numGuesses = 0;
+        numRoundsWon = 0;
+        quitGame = false;
+    }
+    
+    public int getNumGuesses() {
+        return numGuesses;
+    }
+    public int getNumRoundsWon() {
+        return numRoundsWon;
+    }
+    public boolean getQuitGame() {
+        return quitGame;
+    }
+    
+    private void playAgain() {
+        System.out.println("Do you want to play again? y/n:");
+        String answer = scan.next();
+        scan.nextLine();
+        if (answer.equals("n")) {
+            quitGame = true;
+        }
+    }
+    
+    private double getAverage() {
+        double avg = 0.0;
+        if (getNumRoundsWon() > 0) {
+            avg = getNumGuesses()/getNumRoundsWon();
+        }
+        return avg;
     }
     
     public Scanner getScan() {
@@ -22,7 +58,16 @@ public class Game
     }
     
     public void play() {
-        Round round = new Round(scan);
-        round.play();
+        while (getQuitGame() == false) {
+            Round round = new Round(scan);
+            round.play();
+            round.getWin();
+            if (round.getWin() == true) {
+                numGuesses = round.getNumGuesses();
+                numRoundsWon++;
+            }
+            playAgain();
+        }
+        System.out.println("Number of rounds won: " + getAverage() + " # of guesses: " + getNumGuesses());
     }
 }
