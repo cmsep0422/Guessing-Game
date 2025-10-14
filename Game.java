@@ -60,8 +60,8 @@ public class Game
         while (getQuitGame() == false) {
             Round round = new Round(scan);
             round.play();
-            numGuesses = round.getNumGuesses();
-            if (round.getWin()) {
+            numGuesses += round.getNumGuesses();
+            if (round.getWin() == true) {
                 numRoundsWon++;
             }
             playAgain();
