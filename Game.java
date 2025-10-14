@@ -39,7 +39,6 @@ public class Game
     private void playAgain() {
         System.out.println("Do you want to play again? y/n:");
         String answer = scan.next();
-        scan.nextLine();
         if (answer.equals("n")) {
             quitGame = true;
         }
