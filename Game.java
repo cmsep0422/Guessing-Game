@@ -8,9 +8,9 @@ import java.util.Scanner;
 public class Game
 {
     private Scanner scan;
-    int numGuesses;
-    int numRoundsWon;
-    boolean quitGame;
+    private int numGuesses;
+    private int numRoundsWon;
+    private boolean quitGame;
     
     public Game() {
         scan = new Scanner(System.in);
@@ -47,7 +47,7 @@ public class Game
     private double getAverage() {
         double avg = 0.0;
         if (getNumRoundsWon() > 0) {
-            avg = getNumGuesses()/getNumRoundsWon();
+            avg = getNumGuesses() * (1.0/getNumRoundsWon());        
         }
         return avg;
     }
