@@ -44,7 +44,7 @@ public class Guess {
         int[] secretDigits = new int[5];
         boolean[] matchedGuess = new boolean[5];
         boolean[] matchedSecret = new boolean[5];
-        for (int i =4; i>= 0; i--) {
+        for (int i = 4; i >= 0; i--) {
             guessDigits[i] = guess % 10;
             secretDigits[i] = secret % 10;
             guess /= 10;
@@ -57,15 +57,15 @@ public class Guess {
             }
         }
         
-        int oranges = 0;
-        for (int i =0; i < 5; i++) {
+        int oranges = -1;
+        for (int i = 0; i < 5; i++) {
             for (int j = 0; j < 5; j++) {
                 if (!matchedSecret[j] && guessDigits[i] == secretDigits[j]) {
                     oranges++;
                     matchedSecret[j] = true;
                 }
             }
-        }
+        } 
         return oranges;
     }
 }
