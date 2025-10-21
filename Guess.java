@@ -57,12 +57,12 @@ public class Guess {
             }
         }
         
-        int oranges = -1;
+        int oranges = 0;
         for (int i = 0; i < 5; i++) {
             for (int j = 0; j < 5; j++) {
                 if (!matchedSecret[j] && guessDigits[i] == secretDigits[j]) {
-                    oranges++;
                     matchedSecret[j] = true;
+                    oranges++;
                 }
             }
         } 
