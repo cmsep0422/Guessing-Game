@@ -1,9 +1,9 @@
 #BlueJ package file
-dependency1.from=Round
-dependency1.to=Guess
+dependency1.from=Game
+dependency1.to=Round
 dependency1.type=UsesDependency
-dependency2.from=Game
-dependency2.to=Round
+dependency2.from=Round
+dependency2.to=Guess
 dependency2.type=UsesDependency
 editor.fx.0.height=822
 editor.fx.0.width=780
