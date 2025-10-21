@@ -39,9 +39,14 @@ public class Round
     }
     
     public int askForGuess() {
-        System.out.println("Please enter a 5 number guess, or enter -1 to quit");
-        int g = scan.nextInt();
-        scan.nextLine();
+        int g = 0;
+        boolean validGuess = false;
+        while(!validGuess) {
+            System.out.println("Please enter a 5 number guess, or enter -1 to quit");
+            g = scan.nextInt();
+            scan.nextLine();
+            validGuess = Guess.checkGuess(g);
+        }
         if (g == -1) {
             quit = true;
         } else {
@@ -53,6 +58,10 @@ public class Round
     private void checkWin(int g) {
         if (g == secret) {
             win = true;
+        } else if (g != -1) {
+            int apples = Guess.countApples(g, secret);
+            int oranges = Guess.countOranges(g, secret);
+            printResults(apples, oranges);
         }
     }
     
@@ -67,5 +76,19 @@ public class Round
         } else if (quit == true) {
             System.out.println ("You quit... loser. You took "+numGuesses+ " guesses");
         }
+    }
+    
+    private void printResults(int apples, int oranges) {
+        if (apples == 0 && oranges == 0) {
+            System.out.println ("nada");
+            return;
+        }
+        for (int i = 0; i < apples; i++) {
+            System.out.print("apple ");
+        }
+        for (int i = 0; i < oranges; i++) {
+            System.out.print("orange ");
+        }
+        System.out.println();
     }
 }

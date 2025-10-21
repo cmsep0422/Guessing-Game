@@ -68,6 +68,6 @@ public class Game
             }
             playAgain();
         }
-        System.out.println("Number of rounds won: " + getNumRoundsWon() + "Average number of guesses: " + getAverage());
+        System.out.println("Number of rounds won: " + getNumRoundsWon() + " Average number of guesses: " + getAverage());
     }
 }
