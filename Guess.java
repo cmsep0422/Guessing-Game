@@ -58,12 +58,16 @@ public class Guess {
         }
         
         int oranges = 0;
-            for (int j = 0; j < 5; j++) {
-                if (!matchedSecret[j] && guessDigits[j] == secretDigits[j]) {
-                    matchedSecret[j] = true;
-                    oranges++;
+        for (int i = 0; i < 5; i++) {
+            if (matchedGuess[i]) {
+                for (int j = 0; j < 5; j++) {
+                    if (!matchedSecret[j] && guessDigits[i] == secretDigits[j]) {
+                        matchedSecret[j] = true;
+                        oranges++;
+                    }
                 }
             }
+        }
         return oranges;
     }
 }
