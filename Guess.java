@@ -63,6 +63,7 @@ public class Guess {
                     if (!matchedSecret[j] && guessDigits[i] == secretDigits[j]) {
                         oranges++;
                         matchedSecret[j] = true;
+                        break;
                     }
                 }
             }
