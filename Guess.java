@@ -6,7 +6,9 @@
  */
 public class Guess {
     /**
-     * Constructor for objects of class Guess
+     * Checks if Guess is valid
+     * @param g is guess
+     * @returns true when givin a valid digit
      */
     public static boolean checkGuess(int g) {
         if (g == -1) {
@@ -16,14 +18,18 @@ public class Guess {
             System.out.println("Error - guess must be 5 digits");
             return false;
         }
+        if (!hasUniqueDigits(g)) {
+            System.out.println ("Error - guess must have unique digits");
+            return false;
+        }
         return true;
     }
     
     /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
+     * checks if any of the numbers are correct
+     * @param guess is the users guess
+     * @param secret is the secret number that guess is compared to
+     * @returns apples 
      */
     public static int countApples(int guess, int secret) {
         int apples = 0;
@@ -38,7 +44,12 @@ public class Guess {
         }
         return apples;
     }
-    
+    /**
+     * checks if any of the numbers are correct but in the wrong spot
+     * @param guess is the users guess
+     * @param secret is the secret number that guess is compared to
+     * @returns oranges
+     */
     public static int countOranges (int guess, int secret) {
         int[] guessDigits = new int[5];
         int[] secretDigits = new int[5];
@@ -68,5 +79,21 @@ public class Guess {
             }
         }
         return oranges;
+    }
+    /**
+     * Checks to see if the useres guess has unique digits
+     * @param num is the secret number
+     * @return true if the number has unique numbers
+     */
+    public static boolean hasUniqueDigits (int num) {
+        String numStr = Integer.toString(num);
+        for (int i = 0; i < numStr.length(); i++) {
+            for (int j = i +1; j < numStr.length(); j++) {
+                if (numStr.charAt(i) == numStr.charAt(j)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

@@ -11,31 +11,49 @@ public class Game
     private int numGuesses;
     private int numRoundsWon;
     private boolean quitGame;
-    
+    /**
+     * Initializes the variables 
+     */
     public Game() {
         scan = new Scanner(System.in);
         numGuesses = 0;
         numRoundsWon = 0;
         quitGame = false;
     }
-    
+    /**
+     * Initializes the variables
+     * @param S allows for scanning
+     */
     public Game(Scanner s) {
         scan = s;
         numGuesses = 0;
         numRoundsWon = 0;
         quitGame = false;
     }
-    
+    /**
+     * Accesor for NumGuesses
+     * @returns numGuesses
+     */
     public int getNumGuesses() {
         return numGuesses;
     }
+    /**
+     * Accesor for NumRoundsWon
+     * @returns NumRoundsWon
+     */
     public int getNumRoundsWon() {
         return numRoundsWon;
     }
+    /**
+     * Accesor for QuitGame
+     * @returns QuitGame
+     */
     public boolean getQuitGame() {
         return quitGame;
     }
-    
+    /**
+     * lets the user play again
+     */
     private void playAgain() {
         System.out.println("Do you want to play again? y/n:");
         String answer = scan.next();
@@ -43,7 +61,10 @@ public class Game
             quitGame = true;
         }
     }
-    
+    /**
+     * gets the average
+     * @return avg
+     */
     private double getAverage() {
         double avg = 0.0;
         if (getNumRoundsWon() > 0) {
@@ -51,11 +72,16 @@ public class Game
         }
         return avg;
     }
-    
+    /**
+     * Accesor for getScan
+     * @returns getScan
+     */
     public Scanner getScan() {
         return scan;
     }
-    
+    /**
+     * runs the game 
+     */
     public void play() {
         while (getQuitGame() == false) {
             Round round = new Round(scan);
