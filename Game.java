@@ -1,6 +1,6 @@
 import java.util.Scanner;
 /**
- * Write a description of class Game here.
+ * Runs the game 
  *
  * @author Christian Sepulveda & Markson Fraser
  * @version (a version number or a date)
@@ -11,6 +11,7 @@ public class Game
     private int numGuesses;
     private int numRoundsWon;
     private boolean quitGame;
+    
     /**
      * Initializes the variables 
      */
@@ -20,6 +21,7 @@ public class Game
         numRoundsWon = 0;
         quitGame = false;
     }
+    
     /**
      * Initializes the variables
      * @param S allows for scanning
@@ -30,6 +32,7 @@ public class Game
         numRoundsWon = 0;
         quitGame = false;
     }
+    
     /**
      * Accesor for NumGuesses
      * @returns numGuesses
@@ -52,6 +55,14 @@ public class Game
         return quitGame;
     }
     /**
+     * Accesor for getScan
+     * @returns getScan
+     */
+    public Scanner getScan() {
+        return scan;
+    }
+    
+    /**
      * lets the user play again
      */
     private void playAgain() {
@@ -61,6 +72,7 @@ public class Game
             quitGame = true;
         }
     }
+    
     /**
      * gets the average
      * @return avg
@@ -72,13 +84,7 @@ public class Game
         }
         return avg;
     }
-    /**
-     * Accesor for getScan
-     * @returns getScan
-     */
-    public Scanner getScan() {
-        return scan;
-    }
+    
     /**
      * runs the game 
      */

@@ -1,7 +1,7 @@
 /**
- * Write a description of class Guess here.
+ * Checks to see if the players guess is valid and if some numbers are correct
  *
- * @author (your name)
+ * @author Christian Sepulveda & Markson Fraser
  * @version (a version number or a date)
  */
 public class Guess {
@@ -44,6 +44,7 @@ public class Guess {
         }
         return apples;
     }
+    
     /**
      * checks if any of the numbers are correct but in the wrong spot
      * @param guess is the users guess
@@ -80,6 +81,7 @@ public class Guess {
         }
         return oranges;
     }
+    
     /**
      * Checks to see if the useres guess has unique digits
      * @param num is the secret number

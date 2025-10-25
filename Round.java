@@ -1,8 +1,7 @@
 import java.util.Scanner;
 import java.util.Random;
-
 /**
- * Write a description of class Round here.
+ * sets the events of what happenes every round.
  *
  * @author Christian Sepulveda & Markson Fraser
  * @version (a version number or a date)
@@ -15,7 +14,7 @@ public class Round
     private boolean quit;
     private Scanner scan;
     /**
-     * sets what a round is
+     * initializes instance variables
      */
     public Round(Scanner s)
     {
@@ -25,6 +24,7 @@ public class Round
         quit = false;
         scan = s;
     }
+    
     /**
      * Accesor for Secret
      * @returns Secret
@@ -60,6 +60,7 @@ public class Round
     public Scanner getScan() {
         return scan;
     }
+    
     /**
      * asks for the users guess
      * @returns g which is the guess
@@ -80,6 +81,7 @@ public class Round
         }
         return g;
     }
+    
     /**
      * checks if the user won or not
      */
@@ -92,6 +94,7 @@ public class Round
             printResults(apples, oranges);
         }
     }
+    
     /**
      * plays the game
      */
@@ -107,6 +110,7 @@ public class Round
             System.out.println ("You quit... loser. You took "+numGuesses+ " guesses");
         }
     }
+    
     /**
      * prints the result of the round
      * @param oranges the ammount of correct numbers in the wrong plare
@@ -125,6 +129,7 @@ public class Round
         }
         System.out.println();
     }
+    
     /**
      * generates a random secret number
      * @returns num which is the secret number
